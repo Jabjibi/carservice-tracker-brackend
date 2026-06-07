@@ -1,0 +1,6 @@
+@carservice_tracker_backend_HostAddress = http://localhost:5197
+
+GET {{carservice_tracker_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
