@@ -36,7 +36,12 @@ public class LineAuthService
         });
 
         var response = await client.PostAsync("/oauth2/v2.1/token", form);
-        response.EnsureSuccessStatusCode();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorBody = await response.Content.ReadAsStringAsync();
+            throw new Exception($"LINE token exchange failed: {response.StatusCode} — {errorBody}");
+        }
 
         var json = await response.Content.ReadAsStringAsync();
         var doc = JsonDocument.Parse(json);

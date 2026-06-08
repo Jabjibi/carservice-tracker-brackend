@@ -13,6 +13,9 @@ public static class JwtExtensions
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
+                // ปิด claim mapping เพื่อให้อ่าน "sub" ได้ตรงๆ ไม่ถูกแปลงเป็น ClaimTypes.NameIdentifier
+                options.MapInboundClaims = false;
+
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
